@@ -1,0 +1,1034 @@
+[
+  {
+    "page": "Executive Overview",
+    "visuals": [
+      {
+        "id": "bd5d1074d2d6569e0154",
+        "type": "textbox",
+        "title": "",
+        "roles": {},
+        "position": [
+          24,
+          20,
+          1872,
+          92
+        ]
+      },
+      {
+        "id": "d1083692e8583206f384",
+        "type": "slicer",
+        "title": "Module",
+        "roles": {
+          "Values": [
+            "Module"
+          ]
+        },
+        "position": [
+          24,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "d799bf6cf8c45113f69c",
+        "type": "slicer",
+        "title": "Presentation",
+        "roles": {
+          "Values": [
+            "Presentation"
+          ]
+        },
+        "position": [
+          495,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "ea1be3e496f93454abca",
+        "type": "slicer",
+        "title": "Region",
+        "roles": {
+          "Values": [
+            "Region"
+          ]
+        },
+        "position": [
+          966,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "62ddcb4833b9f258966d",
+        "type": "slicer",
+        "title": "Age band",
+        "roles": {
+          "Values": [
+            "Age"
+          ]
+        },
+        "position": [
+          1437,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "5c793d194e761bec6262",
+        "type": "card",
+        "title": "Enrollments",
+        "roles": {
+          "Values": [
+            "Total Enrollments"
+          ]
+        },
+        "position": [
+          24,
+          229,
+          302,
+          120
+        ]
+      },
+      {
+        "id": "0b9016d26658225e58ff",
+        "type": "card",
+        "title": "Unique students",
+        "roles": {
+          "Values": [
+            "Unique Students"
+          ]
+        },
+        "position": [
+          338,
+          229,
+          302,
+          120
+        ]
+      },
+      {
+        "id": "59588e4f2c746ccf58cb",
+        "type": "card",
+        "title": "Pass rate",
+        "roles": {
+          "Values": [
+            "Pass Rate %"
+          ]
+        },
+        "position": [
+          652,
+          229,
+          302,
+          120
+        ]
+      },
+      {
+        "id": "a63179ad7d6c4afb482a",
+        "type": "card",
+        "title": "Withdrawal rate",
+        "roles": {
+          "Values": [
+            "Withdrawal Rate %"
+          ]
+        },
+        "position": [
+          966,
+          229,
+          302,
+          120
+        ]
+      },
+      {
+        "id": "dff3cb28aba0314ae0ca",
+        "type": "card",
+        "title": "Average score",
+        "roles": {
+          "Values": [
+            "Avg Score"
+          ]
+        },
+        "position": [
+          1280,
+          229,
+          302,
+          120
+        ]
+      },
+      {
+        "id": "0642a2de752807eb8874",
+        "type": "card",
+        "title": "VLE clicks",
+        "roles": {
+          "Values": [
+            "Total Clicks"
+          ]
+        },
+        "position": [
+          1594,
+          229,
+          302,
+          120
+        ]
+      },
+      {
+        "id": "c580960dc22ff1ce20ef",
+        "type": "donutChart",
+        "title": "Distribution of final results",
+        "roles": {
+          "Category": [
+            "Final result"
+          ],
+          "Y": [
+            "Total Enrollments"
+          ]
+        },
+        "position": [
+          24,
+          365,
+          580,
+          332
+        ]
+      },
+      {
+        "id": "ba076f79a65564ef36fd",
+        "type": "lineChart",
+        "title": "Enrollments over time | monthly and YTD",
+        "roles": {
+          "Category": [
+            "Month"
+          ],
+          "Y": [
+            "Total Enrollments",
+            "Enrollments YTD"
+          ]
+        },
+        "position": [
+          616,
+          365,
+          1280,
+          332
+        ]
+      },
+      {
+        "id": "6e2811747917c3fb5078",
+        "type": "clusteredColumnChart",
+        "title": "Pass rate by module",
+        "roles": {
+          "Category": [
+            "Module"
+          ],
+          "Y": [
+            "Pass Rate %"
+          ],
+          "Tooltips": [
+            "Module Pass Rate Rank",
+            "Total Enrollments"
+          ]
+        },
+        "position": [
+          24,
+          709,
+          936,
+          343
+        ]
+      },
+      {
+        "id": "1945a76eb157050931c1",
+        "type": "clusteredBarChart",
+        "title": "Withdrawal rate by region",
+        "roles": {
+          "Category": [
+            "Region"
+          ],
+          "Y": [
+            "Withdrawal Rate %"
+          ]
+        },
+        "position": [
+          972,
+          709,
+          924,
+          343
+        ]
+      }
+    ]
+  },
+  {
+    "page": "Detailed Analysis",
+    "visuals": [
+      {
+        "id": "e4026c9f5890a11a137b",
+        "type": "textbox",
+        "title": "",
+        "roles": {},
+        "position": [
+          24,
+          20,
+          1872,
+          92
+        ]
+      },
+      {
+        "id": "79e026594a533a21d669",
+        "type": "slicer",
+        "title": "Module",
+        "roles": {
+          "Values": [
+            "Module"
+          ]
+        },
+        "position": [
+          24,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "c5056e80d54c5035b9d6",
+        "type": "slicer",
+        "title": "Presentation",
+        "roles": {
+          "Values": [
+            "Presentation"
+          ]
+        },
+        "position": [
+          495,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "fcfa0a134eafe6305b43",
+        "type": "slicer",
+        "title": "Region",
+        "roles": {
+          "Values": [
+            "Region"
+          ]
+        },
+        "position": [
+          966,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "edfdcad05ecd1b5bf144",
+        "type": "slicer",
+        "title": "Age band",
+        "roles": {
+          "Values": [
+            "Age"
+          ]
+        },
+        "position": [
+          1437,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "abae30d2553e0ffa2ebf",
+        "type": "clusteredBarChart",
+        "title": "Outcomes by prior education",
+        "roles": {
+          "Category": [
+            "Education"
+          ],
+          "Y": [
+            "Pass Rate %",
+            "Withdrawal Rate %"
+          ]
+        },
+        "position": [
+          24,
+          229,
+          616,
+          395
+        ]
+      },
+      {
+        "id": "67081eb79a6ca6b216fd",
+        "type": "hundredPercentStackedColumnChart",
+        "title": "Outcome mix across IMD bands",
+        "roles": {
+          "Category": [
+            "IMD"
+          ],
+          "Series": [
+            "Final result"
+          ],
+          "Y": [
+            "Total Enrollments"
+          ]
+        },
+        "position": [
+          652,
+          229,
+          616,
+          395
+        ]
+      },
+      {
+        "id": "77896d8677c72081234b",
+        "type": "pivotTable",
+        "title": "Pass-rate gap by region and term",
+        "roles": {
+          "Rows": [
+            "Region"
+          ],
+          "Columns": [
+            "Term"
+          ],
+          "Values": [
+            "Pass Rate vs Overall (pp)"
+          ]
+        },
+        "position": [
+          1280,
+          229,
+          616,
+          395
+        ]
+      },
+      {
+        "id": "4dde72957a7676cd9210",
+        "type": "treemap",
+        "title": "Clicks by VLE activity",
+        "roles": {
+          "Group": [
+            "VLE activity"
+          ],
+          "Values": [
+            "Total Clicks"
+          ],
+          "Tooltips": [
+            "Clicks Share %"
+          ]
+        },
+        "position": [
+          24,
+          636,
+          616,
+          416
+        ]
+      },
+      {
+        "id": "1b0a3e23c028ebc1c42c",
+        "type": "clusteredBarChart",
+        "title": "Regional withdrawal rates",
+        "roles": {
+          "Category": [
+            "Region"
+          ],
+          "Y": [
+            "Withdrawal Rate %"
+          ],
+          "Tooltips": [
+            "Region Withdrawal Rank"
+          ]
+        },
+        "position": [
+          652,
+          636,
+          616,
+          416
+        ]
+      },
+      {
+        "id": "9c40e13cd87175927f52",
+        "type": "tableEx",
+        "title": "Engagement level and performance",
+        "roles": {
+          "Values": [
+            "Engagement",
+            "Total Enrollments",
+            "Pass Rate %",
+            "Avg Clicks per Enrollment (incl. zero)"
+          ]
+        },
+        "position": [
+          1280,
+          636,
+          616,
+          416
+        ]
+      }
+    ]
+  },
+  {
+    "page": "Time and Performance",
+    "visuals": [
+      {
+        "id": "b4fcbc1f0be3c6fc2068",
+        "type": "textbox",
+        "title": "",
+        "roles": {},
+        "position": [
+          24,
+          20,
+          1872,
+          92
+        ]
+      },
+      {
+        "id": "e8291ad3c71d8e05819f",
+        "type": "slicer",
+        "title": "Module",
+        "roles": {
+          "Values": [
+            "Module"
+          ]
+        },
+        "position": [
+          24,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "896c40c8f881948ee9ac",
+        "type": "slicer",
+        "title": "Presentation",
+        "roles": {
+          "Values": [
+            "Presentation"
+          ]
+        },
+        "position": [
+          495,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "99fe98eafd4af970887e",
+        "type": "slicer",
+        "title": "Region",
+        "roles": {
+          "Values": [
+            "Region"
+          ]
+        },
+        "position": [
+          966,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "0dc0c920bbe7f74054c8",
+        "type": "slicer",
+        "title": "Age band",
+        "roles": {
+          "Values": [
+            "Age"
+          ]
+        },
+        "position": [
+          1437,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "41a0148e6aef20b5aeeb",
+        "type": "card",
+        "title": "Submissions",
+        "roles": {
+          "Values": [
+            "Submissions"
+          ]
+        },
+        "position": [
+          24,
+          229,
+          302,
+          120
+        ]
+      },
+      {
+        "id": "b0b7f728348ebde7c9db",
+        "type": "card",
+        "title": "Late rate",
+        "roles": {
+          "Values": [
+            "Late Submission Rate %"
+          ]
+        },
+        "position": [
+          338,
+          229,
+          302,
+          120
+        ]
+      },
+      {
+        "id": "86adc37d2fe293106cf7",
+        "type": "card",
+        "title": "On-time score",
+        "roles": {
+          "Values": [
+            "Avg Score - On Time"
+          ]
+        },
+        "position": [
+          652,
+          229,
+          302,
+          120
+        ]
+      },
+      {
+        "id": "43e2e16dbfa8439b4056",
+        "type": "card",
+        "title": "Late score",
+        "roles": {
+          "Values": [
+            "Avg Score - Late"
+          ]
+        },
+        "position": [
+          966,
+          229,
+          302,
+          120
+        ]
+      },
+      {
+        "id": "2095e198558c69acccc2",
+        "type": "card",
+        "title": "Score gap",
+        "roles": {
+          "Values": [
+            "Late Score Gap (pts)"
+          ]
+        },
+        "position": [
+          1280,
+          229,
+          302,
+          120
+        ]
+      },
+      {
+        "id": "7d042d6371961f60625c",
+        "type": "card",
+        "title": "Weighted score",
+        "roles": {
+          "Values": [
+            "Weighted Avg Score"
+          ]
+        },
+        "position": [
+          1594,
+          229,
+          302,
+          120
+        ]
+      },
+      {
+        "id": "b5b42c3ccacc269d2eca",
+        "type": "lineChart",
+        "title": "VLE clicks and 3-month rolling total",
+        "roles": {
+          "Category": [
+            "Month"
+          ],
+          "Y": [
+            "Total Clicks",
+            "Clicks 3M Rolling"
+          ]
+        },
+        "position": [
+          24,
+          365,
+          1180,
+          332
+        ]
+      },
+      {
+        "id": "bd10f56953a86579271f",
+        "type": "clusteredColumnChart",
+        "title": "Month-on-month change in clicks",
+        "roles": {
+          "Category": [
+            "Month"
+          ],
+          "Y": [
+            "Clicks MoM %"
+          ]
+        },
+        "position": [
+          1216,
+          365,
+          680,
+          332
+        ]
+      },
+      {
+        "id": "4df51430767b9963231e",
+        "type": "clusteredColumnChart",
+        "title": "Unregistrations by year",
+        "roles": {
+          "Category": [
+            "Year"
+          ],
+          "Y": [
+            "Unregistrations (by date)"
+          ]
+        },
+        "position": [
+          24,
+          709,
+          520,
+          343
+        ]
+      },
+      {
+        "id": "f7ab863718ac6127c4e8",
+        "type": "tableEx",
+        "title": "Module ranking and assessment results",
+        "roles": {
+          "Values": [
+            "Module",
+            "Module Pass Rate Rank",
+            "Total Enrollments",
+            "Pass Rate %",
+            "Pass Rate Status",
+            "Avg Score - On Time",
+            "Avg Score - Late"
+          ]
+        },
+        "position": [
+          556,
+          709,
+          1340,
+          343
+        ]
+      }
+    ]
+  },
+  {
+    "page": "What-If Analysis",
+    "visuals": [
+      {
+        "id": "9258a4d4bac9c3c33c68",
+        "type": "textbox",
+        "title": "",
+        "roles": {},
+        "position": [
+          24,
+          20,
+          1872,
+          92
+        ]
+      },
+      {
+        "id": "693a9cc80700444630ce",
+        "type": "slicer",
+        "title": "Engagement uplift (%)",
+        "roles": {
+          "Values": [
+            "Uplift"
+          ]
+        },
+        "position": [
+          24,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "bc555e68675b614768e3",
+        "type": "slicer",
+        "title": "Elasticity (pp per +10% engagement)",
+        "roles": {
+          "Values": [
+            "Elasticity"
+          ]
+        },
+        "position": [
+          495,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "1f595f083d2d8ef899ad",
+        "type": "slicer",
+        "title": "Late submission reduction (%)",
+        "roles": {
+          "Values": [
+            "Late reduction"
+          ]
+        },
+        "position": [
+          966,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "b8e5cd9a65a4a1554a15",
+        "type": "slicer",
+        "title": "Module (optional)",
+        "roles": {
+          "Values": [
+            "Module"
+          ]
+        },
+        "position": [
+          1437,
+          126,
+          459,
+          89
+        ]
+      },
+      {
+        "id": "2bc814efbdddd3903dd2",
+        "type": "card",
+        "title": "Actual pass rate",
+        "roles": {
+          "Values": [
+            "Pass Rate %"
+          ]
+        },
+        "position": [
+          24,
+          229,
+          459,
+          117
+        ]
+      },
+      {
+        "id": "4f4f3dfbc5302600cc98",
+        "type": "card",
+        "title": "Scenario pass rate",
+        "roles": {
+          "Values": [
+            "Simulated Pass Rate %"
+          ]
+        },
+        "position": [
+          495,
+          229,
+          459,
+          117
+        ]
+      },
+      {
+        "id": "072a3f6aef53111db82b",
+        "type": "card",
+        "title": "Change in pass rate",
+        "roles": {
+          "Values": [
+            "Pass Rate Change (pp)"
+          ]
+        },
+        "position": [
+          966,
+          229,
+          459,
+          117
+        ]
+      },
+      {
+        "id": "51d3f58e4084d071ad73",
+        "type": "card",
+        "title": "Additional passes (est.)",
+        "roles": {
+          "Values": [
+            "Additional Passes"
+          ]
+        },
+        "position": [
+          1437,
+          229,
+          459,
+          117
+        ]
+      },
+      {
+        "id": "799d0860d5e8af12fd4c",
+        "type": "card",
+        "title": "Actual late rate",
+        "roles": {
+          "Values": [
+            "Late Submission Rate %"
+          ]
+        },
+        "position": [
+          24,
+          358,
+          459,
+          117
+        ]
+      },
+      {
+        "id": "56e0023b36acdf140232",
+        "type": "card",
+        "title": "Scenario late rate",
+        "roles": {
+          "Values": [
+            "Simulated Late Rate %"
+          ]
+        },
+        "position": [
+          495,
+          358,
+          459,
+          117
+        ]
+      },
+      {
+        "id": "bd536b45a5285cd7c7c6",
+        "type": "card",
+        "title": "Late submissions avoided (est.)",
+        "roles": {
+          "Values": [
+            "Late Submissions Avoided"
+          ]
+        },
+        "position": [
+          966,
+          358,
+          459,
+          117
+        ]
+      },
+      {
+        "id": "f532cbf485215c719b2e",
+        "type": "card",
+        "title": "Extra clicks per additional pass",
+        "roles": {
+          "Values": [
+            "Extra Clicks per Additional Pass"
+          ]
+        },
+        "position": [
+          1437,
+          358,
+          459,
+          117
+        ]
+      },
+      {
+        "id": "669477bab4cb7b9d721a",
+        "type": "clusteredColumnChart",
+        "title": "Pass rate by module | historical vs scenario",
+        "roles": {
+          "Category": [
+            "Module"
+          ],
+          "Y": [
+            "Pass Rate %",
+            "Simulated Pass Rate %"
+          ],
+          "Tooltips": [
+            "Additional Passes",
+            "Pass Rate Change (pp)"
+          ]
+        },
+        "position": [
+          24,
+          487,
+          1390,
+          360
+        ]
+      },
+      {
+        "id": "eac50d866779b12d4d21",
+        "type": "card",
+        "title": "Historical clicks",
+        "roles": {
+          "Values": [
+            "Total Clicks"
+          ]
+        },
+        "position": [
+          1426,
+          487,
+          470,
+          112
+        ]
+      },
+      {
+        "id": "a9a62ff72161415b0bb4",
+        "type": "card",
+        "title": "Scenario clicks",
+        "roles": {
+          "Values": [
+            "Simulated Clicks"
+          ]
+        },
+        "position": [
+          1426,
+          611,
+          470,
+          112
+        ]
+      },
+      {
+        "id": "1d1c4b44ab346fa235b4",
+        "type": "card",
+        "title": "Extra clicks needed",
+        "roles": {
+          "Values": [
+            "Extra Clicks Needed"
+          ]
+        },
+        "position": [
+          1426,
+          735,
+          470,
+          112
+        ]
+      },
+      {
+        "id": "0d40c2d320102df21979",
+        "type": "card",
+        "title": "Scenario summary",
+        "roles": {
+          "Values": [
+            "Scenario Summary"
+          ]
+        },
+        "position": [
+          24,
+          861,
+          1872,
+          108
+        ]
+      },
+      {
+        "id": "2ec0547ce668186c346b",
+        "type": "textbox",
+        "title": "",
+        "roles": {},
+        "position": [
+          24,
+          981,
+          1872,
+          71
+        ]
+      }
+    ]
+  }
+]

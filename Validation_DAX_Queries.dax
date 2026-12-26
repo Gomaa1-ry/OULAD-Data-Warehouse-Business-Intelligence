@@ -1,0 +1,70 @@
+EVALUATE
+ROW (
+    "Total Enrollments",     [Total Enrollments],
+    "Passed Enrollments",    [Passed Enrollments],
+    "Withdrawn Enrollments", [Withdrawn Enrollments],
+    "Pass Rate %",           [Pass Rate %],
+    "Withdrawal Rate %",     [Withdrawal Rate %]
+)
+
+EVALUATE
+ROW ( "Unique Students", [Unique Students] )
+
+EVALUATE
+ROW (
+    "Submissions",            [Submissions],
+    "Avg Score",              [Avg Score],
+    "Late Submission Rate %", [Late Submission Rate %],
+    "Avg Days Late",          [Avg Days Late]
+)
+
+EVALUATE
+ROW (
+    "Total Clicks",           [Total Clicks],
+    "Active Students (VLE)",  [Active Students (VLE)],
+    "Avg Clicks per Student", [Avg Clicks per Student]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimCourse[CodeModule],
+    "Enrollments", [Total Enrollments],
+    "Pass Rate %", [Pass Rate %]
+)
+ORDER BY DimCourse[CodeModule]
+
+EVALUATE
+ROW ( "Weighted Avg Score", [Weighted Avg Score], "Simple Avg Score", [Avg Score] )
+
+EVALUATE
+ROW (
+    "Avg Score - On Time", [Avg Score - On Time],
+    "Avg Score - Late",    [Avg Score - Late]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    DimDate[Year],
+    "Unregistrations (by date)", [Unregistrations (by date)]
+)
+ORDER BY DimDate[Year]
+
+EVALUATE
+ROW (
+    "Pass Rate %",           [Pass Rate %],
+    "Simulated Pass Rate %", [Simulated Pass Rate %],
+    "Pass Rate Change (pp)", [Pass Rate Change (pp)],
+    "Additional Passes",     [Additional Passes],
+    "Late Rate %",           [Late Submission Rate %],
+    "Simulated Late Rate %", [Simulated Late Rate %]
+)
+
+EVALUATE
+ROW (
+    "All", FORMAT ( [Pass Rate %], "0.0%" ),
+    "Module BBB only", FORMAT ( CALCULATE ( [Pass Rate %], DimCourse[CodeModule] = "BBB" ), "0.0%" ),
+    "BBB + London Region",
+        FORMAT ( CALCULATE ( [Pass Rate %], DimCourse[CodeModule] = "BBB", DimStudent[Region] = "London Region" ), "0.0%" ),
+    "BBB then ALL",
+        FORMAT ( CALCULATE ( CALCULATE ( [Pass Rate %], ALL ( DimCourse ) ), DimCourse[CodeModule] = "BBB" ), "0.0%" )
+)

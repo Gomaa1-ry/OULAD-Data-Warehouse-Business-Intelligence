@@ -1,0 +1,312 @@
+// enrollment
+Total Enrollments =
+CALCULATE ( COUNTROWS ( FactEnrollment ), FactEnrollment[StudentKey] <> -1 )
+
+// crossfilter fix
+Unique Students =
+CALCULATE (
+    DISTINCTCOUNT ( DimStudent[IdStudent] ),
+    CROSSFILTER ( FactEnrollment[StudentKey], DimStudent[StudentKey], BOTH )
+)
+
+Passed Enrollments =
+CALCULATE ( [Total Enrollments], FactEnrollment[IsPassed] = TRUE () )
+
+Withdrawn Enrollments =
+CALCULATE ( [Total Enrollments], FactEnrollment[IsWithdrawn] = TRUE () )
+
+Pass Rate % =
+DIVIDE ( [Passed Enrollments], [Total Enrollments] )
+
+Withdrawal Rate % =
+DIVIDE ( [Withdrawn Enrollments], [Total Enrollments] )
+
+// assessments
+Avg Score =
+CALCULATE (
+    AVERAGE ( FactAssessmentResult[Score] ),
+    FactAssessmentResult[StudentKey] <> -1
+)
+
+Submissions =
+CALCULATE ( COUNTROWS ( FactAssessmentResult ), FactAssessmentResult[StudentKey] <> -1 )
+
+Late Submission Rate % =
+VAR _late =
+    CALCULATE ( [Submissions], FactAssessmentResult[IsLate] = TRUE () )
+RETURN
+    DIVIDE ( _late, [Submissions] )
+
+Avg Days Late =
+CALCULATE (
+    AVERAGE ( FactAssessmentResult[DaysLate] ),
+    FactAssessmentResult[IsLate] = TRUE ()
+)
+
+// engagement
+Total Clicks =
+CALCULATE ( SUM ( FactVleActivity[SumClick] ), FactVleActivity[StudentKey] <> -1 )
+
+Active Students (VLE) =
+CALCULATE (
+    DISTINCTCOUNT ( FactVleActivity[StudentKey] ),
+    FactVleActivity[StudentKey] <> -1
+)
+
+Avg Clicks per Student =
+DIVIDE ( [Total Clicks], [Active Students (VLE)] )
+
+// comparison
+Pass Rate vs Overall (pp) =
+VAR _overall =
+    CALCULATE ( [Pass Rate %], REMOVEFILTERS () )
+RETURN
+    ( [Pass Rate %] - _overall ) * 100
+
+Avg Clicks - Passed Enrollments =
+VAR _passed =
+    CALCULATETABLE (
+        VALUES ( FactEnrollment[StudentKey] ),
+        FactEnrollment[IsPassed] = TRUE ()
+    )
+RETURN
+    CALCULATE ( [Avg Clicks per Student], TREATAS ( _passed, FactVleActivity[StudentKey] ) )
+
+// calculated columns
+Score Band =
+SWITCH (
+    TRUE (),
+    ISBLANK ( FactAssessmentResult[Score] ), "No score",
+    FactAssessmentResult[Score] < 40,        "Fail (<40)",
+    FactAssessmentResult[Score] < 70,        "Pass (40-69)",
+    FactAssessmentResult[Score] < 85,        "Merit (70-84)",
+    "Distinction (85+)"
+)
+
+// row context
+Weighted Score =
+VAR _w = RELATED ( DimAssessment[Weight] )
+RETURN
+    IF ( ISBLANK ( FactAssessmentResult[Score] ), BLANK (), FactAssessmentResult[Score] * _w / 100 )
+
+// context transition
+Total Clicks (Enrollment) =
+COALESCE ( CALCULATE ( SUM ( FactVleActivity[SumClick] ) ), 0 )
+
+Engagement Level =
+VAR _clicks = DimStudent[Total Clicks (Enrollment)]
+RETURN
+    SWITCH (
+        TRUE (),
+        _clicks = 0,    "1 - No activity",
+        _clicks <= 200, "2 - Low",
+        _clicks <= 1000,"3 - Medium",
+        "4 - High"
+    )
+
+// iterators
+Weighted Avg Score =
+VAR _scored =
+    FILTER ( FactAssessmentResult, NOT ISBLANK ( FactAssessmentResult[Score] ) )
+VAR _num =
+    SUMX ( _scored, FactAssessmentResult[Score] * RELATED ( DimAssessment[Weight] ) )
+VAR _den =
+    SUMX ( _scored, RELATED ( DimAssessment[Weight] ) )
+RETURN
+    DIVIDE ( _num, _den )
+
+Avg Clicks per Enrollment (incl. zero) =
+AVERAGEX (
+    FILTER ( VALUES ( DimStudent[StudentKey] ), [Total Enrollments] > 0 ),
+    [Total Clicks] + 0
+)
+
+// time
+Enrollments YTD =
+TOTALYTD ( [Total Enrollments], DimDate[FullDate] )
+
+Enrollments PY =
+CALCULATE ( [Total Enrollments], SAMEPERIODLASTYEAR ( DimDate[FullDate] ) )
+
+Enrollments YoY % =
+VAR _py = [Enrollments PY]
+RETURN
+    IF ( NOT ISBLANK ( _py ), DIVIDE ( [Total Enrollments] - _py, _py ) )
+
+Clicks YTD =
+TOTALYTD ( [Total Clicks], DimDate[FullDate] )
+
+Clicks Prev Month =
+CALCULATE ( [Total Clicks], DATEADD ( DimDate[FullDate], -1, MONTH ) )
+
+Clicks MoM % =
+VAR _prev = [Clicks Prev Month]
+RETURN
+    IF ( NOT ISBLANK ( _prev ), DIVIDE ( [Total Clicks] - _prev, _prev ) )
+
+Clicks 3M Rolling =
+CALCULATE (
+    [Total Clicks],
+    DATESINPERIOD ( DimDate[FullDate], MAX ( DimDate[FullDate] ), -3, MONTH )
+)
+
+// inactive relationship
+Unregistrations (by date) =
+CALCULATE (
+    COUNTROWS ( FactEnrollment ),
+    USERELATIONSHIP ( FactEnrollment[UnregistrationDateKey], DimDate[DateKey] ),
+    NOT ISBLANK ( FactEnrollment[UnregistrationDateKey] )
+)
+
+Avg Withdrawal Day (from start) =
+CALCULATE (
+    AVERAGE ( FactEnrollment[UnregistrationDay] ),
+    FactEnrollment[IsWithdrawn] = TRUE ()
+)
+
+// ranking
+Module Pass Rate Rank =
+RANKX ( ALLSELECTED ( DimCourse[CodeModule] ), [Pass Rate %], , DESC, DENSE )
+
+Region Withdrawal Rank =
+RANKX ( ALLSELECTED ( DimStudent[Region] ), [Withdrawal Rate %], , DESC, DENSE )
+
+Enrollment Share % =
+DIVIDE ( [Total Enrollments], CALCULATE ( [Total Enrollments], ALLSELECTED () ) )
+
+Clicks Share % =
+DIVIDE ( [Total Clicks], CALCULATE ( [Total Clicks], ALLSELECTED ( DimVleSite[ActivityType] ) ) )
+
+// status
+Pass Rate Status =
+VAR _p = [Pass Rate %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( _p ), BLANK (),
+        _p >= 0.55, "High",
+        _p >= 0.40, "Medium",
+        "Low"
+    )
+
+Pass Rate Color =
+SWITCH (
+    [Pass Rate Status],
+    "High",   "#2E7D32",
+    "Medium", "#F9A825",
+    "Low",    "#C62828",
+    "#9E9E9E"
+)
+
+// filter and all
+Failed Enrollments =
+CALCULATE (
+    [Total Enrollments],
+    FILTER ( ALL ( FactEnrollment[FinalResult] ), FactEnrollment[FinalResult] = "Fail" )
+)
+
+Distinction Rate % =
+DIVIDE (
+    CALCULATE ( [Total Enrollments], FactEnrollment[FinalResult] = "Distinction" ),
+    [Total Enrollments]
+)
+
+Pass Rate (All Modules) =
+CALCULATE ( [Pass Rate %], ALL ( DimCourse ) )
+
+Heavily Late Submissions =
+CALCULATE (
+    [Submissions],
+    FILTER ( FactAssessmentResult, FactAssessmentResult[DaysLate] > 7 )
+)
+
+Avg Score - On Time =
+CALCULATE ( [Avg Score], FactAssessmentResult[IsLate] = FALSE () )
+
+Avg Score - Late =
+CALCULATE ( [Avg Score], FactAssessmentResult[IsLate] = TRUE () )
+
+Late Score Gap (pts) =
+[Avg Score - On Time] - [Avg Score - Late]
+
+// engagement vs result
+Avg Clicks - Not Passed Enrollments =
+VAR _notPassed =
+    CALCULATETABLE (
+        VALUES ( FactEnrollment[StudentKey] ),
+        FactEnrollment[IsPassed] = FALSE ()
+    )
+RETURN
+    CALCULATE ( [Avg Clicks per Student], TREATAS ( _notPassed, FactVleActivity[StudentKey] ) )
+
+Engagement Gap (Passed vs Not) =
+DIVIDE ( [Avg Clicks - Passed Enrollments], [Avg Clicks - Not Passed Enrollments] )
+
+Pass Rate - High Engagement =
+CALCULATE ( [Pass Rate %], DimStudent[Engagement Level] = "4 - High" )
+
+Pass Rate - Low or No Engagement =
+CALCULATE (
+    [Pass Rate %],
+    DimStudent[Engagement Level] IN { "1 - No activity", "2 - Low" }
+)
+
+// what-if tables
+Engagement Uplift =
+SELECTCOLUMNS ( GENERATESERIES ( 0, 50, 5 ), "Engagement Uplift %", [Value] )
+
+Elasticity =
+SELECTCOLUMNS ( GENERATESERIES ( 0, 5, 0.5 ), "Elasticity", [Value] )
+
+Late Reduction =
+SELECTCOLUMNS ( GENERATESERIES ( 0, 50, 5 ), "Late Reduction %", [Value] )
+
+// selected values
+Uplift Value =
+SELECTEDVALUE ( 'Engagement Uplift'[Engagement Uplift %], 10 ) / 100
+
+Elasticity Value =
+SELECTEDVALUE ( Elasticity[Elasticity], 1.5 )
+
+Late Reduction Value =
+SELECTEDVALUE ( 'Late Reduction'[Late Reduction %], 10 ) / 100
+
+// scenario
+Simulated Clicks =
+[Total Clicks] * ( 1 + [Uplift Value] )
+
+Simulated Avg Clicks per Student =
+[Avg Clicks per Student] * ( 1 + [Uplift Value] )
+
+Simulated Pass Rate % =
+MIN ( 1, [Pass Rate %] + ( [Uplift Value] / 0.10 ) * [Elasticity Value] / 100 )
+
+Additional Passes =
+( [Simulated Pass Rate %] - [Pass Rate %] ) * [Total Enrollments]
+
+Simulated Late Rate % =
+[Late Submission Rate %] * ( 1 - [Late Reduction Value] )
+
+// difference
+Pass Rate Change (pp) =
+( [Simulated Pass Rate %] - [Pass Rate %] ) * 100
+
+Pass Rate Change % =
+DIVIDE ( [Simulated Pass Rate %] - [Pass Rate %], [Pass Rate %] )
+
+Late Submissions Avoided =
+[Submissions] * ( [Late Submission Rate %] - [Simulated Late Rate %] )
+
+// manager view
+Extra Clicks Needed =
+[Simulated Clicks] - [Total Clicks]
+
+Extra Clicks per Additional Pass =
+DIVIDE ( [Extra Clicks Needed], [Additional Passes] )
+
+Scenario Summary =
+"With +" & FORMAT ( [Uplift Value], "0%" ) & " engagement (elasticity "
+    & FORMAT ( [Elasticity Value], "0.0" ) & ") the pass rate moves from "
+    & FORMAT ( [Pass Rate %], "0.0%" ) & " to " & FORMAT ( [Simulated Pass Rate %], "0.0%" )
+    & ", i.e. about " & FORMAT ( [Additional Passes], "#,0" ) & " more passing enrollments."
+
